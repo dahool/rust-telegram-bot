@@ -1,0 +1,11 @@
+services:
+  telegram-bot:
+    build: .
+    container_name: rust_telegram_api
+    ports:
+      - "${HOST_PORT:-8080}:${PORT:-3000}"
+    environment:
+      - PORT=3000
+      - TELEGRAM_BOT_TOKEN=XX
+      - TELEGRAM_CHAT_ID=XX
+    restart: unless-stopped
